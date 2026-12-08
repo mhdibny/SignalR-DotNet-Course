@@ -1,0 +1,118 @@
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "ثبت‌نام";
+}
+
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card-glow"></div>
+
+        <div class="auth-heading">
+            <div class="auth-icon auth-icon-register">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="19" y1="8" x2="19" y2="14" />
+                    <line x1="22" y1="11" x2="16" y2="11" />
+                </svg>
+            </div>
+            <span class="auth-eyebrow">به ما بپیوندید</span>
+            <h1>ساخت حساب کاربری</h1>
+            <p>برای استفاده از چت‌روم، یک حساب کاربری جدید بسازید.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="auth-validation-summary"></div>
+
+            <div class="auth-field">
+                <label asp-for="Input.UserName">نام کاربری</label>
+                <div class="auth-input-wrap">
+                    <span class="auth-input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </span>
+                    <input asp-for="Input.UserName"
+                           class="auth-input"
+                           autocomplete="username" />
+                </div>
+                <span asp-validation-for="Input.UserName" class="auth-field-error"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="Input.Password">رمز عبور</label>
+                <div class="auth-input-wrap">
+                    <span class="auth-input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                    </span>
+                    <input asp-for="Input.Password"
+                           id="register-password"
+                           class="auth-input auth-input-password"
+                           autocomplete="new-password" />
+                    <button type="button"
+                            class="auth-password-toggle"
+                            data-password-toggle
+                            aria-controls="register-password"
+                            aria-pressed="false"
+                            aria-label="نمایش رمز عبور">
+                        نمایش
+                    </button>
+                </div>
+                <span asp-validation-for="Input.Password" class="auth-field-error"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="Input.ConfirmPassword">تکرار رمز عبور</label>
+                <div class="auth-input-wrap">
+                    <span class="auth-input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                    </span>
+                    <input asp-for="Input.ConfirmPassword"
+                           id="register-confirm-password"
+                           class="auth-input auth-input-password"
+                           autocomplete="new-password" />
+                    <button type="button"
+                            class="auth-password-toggle"
+                            data-password-toggle
+                            aria-controls="register-confirm-password"
+                            aria-pressed="false"
+                            aria-label="نمایش رمز عبور">
+                        نمایش
+                    </button>
+                </div>
+                <span asp-validation-for="Input.ConfirmPassword" class="auth-field-error"></span>
+            </div>
+
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <button type="submit" class="auth-submit-button auth-register-submit">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <line x1="19" y1="8" x2="19" y2="14" />
+                    <line x1="22" y1="11" x2="16" y2="11" />
+                </svg>
+                <span>ثبت‌نام</span>
+            </button>
+
+            <p class="auth-switch-text">
+                قبلاً ثبت‌نام کرده‌اید؟
+                <a asp-area="Identity" asp-page="/Account/Login">ورود به حساب</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/auth.js"></script>
+}

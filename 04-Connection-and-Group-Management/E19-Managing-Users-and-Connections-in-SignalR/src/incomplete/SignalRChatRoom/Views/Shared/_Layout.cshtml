@@ -1,0 +1,30 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - چت روم SignalR</title>
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-brand" asp-controller="Home" asp-action="Index" aria-label="صفحه اصلی چت روم">
+            <span class="site-brand-mark">S</span>
+            <span class="site-brand-text">
+                <strong>چت روم</strong>
+                <small>ارتباط زنده با SignalR</small>
+            </span>
+        </a>
+
+        <nav class="site-header-nav" aria-label="منوی اصلی">
+            <a class="site-home-link" asp-controller="Home" asp-action="Index">صفحه اصلی</a>
+            <partial name="_LoginPartial" />
+        </nav>
+    </header>
+
+    @RenderBody()
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,52 @@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@if (SignInManager.IsSignedIn(User))
+{
+    var currentUserName = UserManager.GetUserName(User) ?? "";
+
+    <div class="site-auth site-auth-signed-in">
+        <div class="site-user-info" title="@currentUserName">
+            <span class="site-user-avatar">@(string.IsNullOrEmpty(currentUserName) ? "؟" : currentUserName.Substring(0, 1).ToUpperInvariant())</span>
+            <span class="site-user-name">
+                <small>نام کاربری</small>
+                <strong dir="ltr">@currentUserName</strong>
+            </span>
+        </div>
+        <form id="logoutForm" class="site-logout-form" method="post" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/">
+            <button id="logout" type="submit" class="site-auth-button site-logout-button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 17l5-5-5-5" />
+                    <path d="M15 12H3" />
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                </svg>
+                <span>خروج از حساب</span>
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="site-auth site-auth-guest">
+        <a id="login" class="site-auth-button site-login-button" asp-area="Identity" asp-page="/Account/Login">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                <path d="M10 17l5-5-5-5" />
+                <path d="M15 12H3" />
+            </svg>
+            <span>ورود</span>
+        </a>
+        <a id="register" class="site-auth-button site-register-button" asp-area="Identity" asp-page="/Account/Register">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+            </svg>
+            <span>ثبت‌نام</span>
+        </a>
+    </div>
+}

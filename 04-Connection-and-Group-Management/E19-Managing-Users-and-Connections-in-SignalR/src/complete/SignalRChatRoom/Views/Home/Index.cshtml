@@ -1,0 +1,229 @@
+﻿@{
+    ViewData["Title"] = "SignalR Chat Room";
+}
+<div id="site-announcement"
+     class="site-announcement"
+     hidden
+     role="alert"
+     aria-live="assertive">
+
+    <div class="announcement-glow"></div>
+
+    <div class="announcement-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11l18-8v18L3 13v-2z" />
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+        </svg>
+    </div>
+
+    <div class="announcement-body">
+        <div class="announcement-label">اعلان همگانی</div>
+        <strong id="site-announcement-title" class="announcement-title"></strong>
+        <p id="site-announcement-message" class="announcement-message"></p>
+    </div>
+
+    <button type="button"
+            id="dismiss-announcement"
+            class="announcement-close"
+            aria-label="بستن">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+    </button>
+
+</div>
+<main class="chat-app">
+
+    <aside class="sidebar">
+
+        <header class="sidebar-brand">
+            <div class="brand-mark">S</div>
+            <div class="brand-text">
+                <h1>چت روم</h1>
+                <p>با SignalR</p>
+            </div>
+        </header>
+
+        <div class="sidebar-section">
+            <label for="room-select">اتاق‌ها</label>
+
+            <select id="room-select">
+                <option value="general">General</option>
+                <option value="dotnet">DotNet</option>
+                <option value="signalr">SignalR</option>
+            </select>
+
+            <div class="room-actions">
+                <button type="button" id="join-room-button" disabled>
+                    ورود
+                </button>
+                <button type="button" id="leave-room-button" disabled>
+                    خروج
+                </button>
+            </div>
+        </div>
+
+        <div class="current-room-card">
+            <span>اتاق فعلی</span>
+            <strong id="current-room">هیچ اتاقی انتخاب نشده</strong>
+        </div>
+
+        <footer class="sidebar-footer">
+            <span>وضعیت</span>
+            <span id="connection-status">در حال اتصال...</span>
+        </footer>
+
+    </aside>
+
+    <section class="chat-main">
+
+        <header class="chat-topbar">
+            <div>
+                <h2>گفتگو</h2>
+                <p>پیام‌های اتاق</p>
+            </div>
+        </header>
+
+        <ul id="messages-list" aria-live="polite"></ul>
+
+        <form id="message-form" autocomplete="off">
+
+            <input type="text"
+                   id="message-input"
+                   placeholder="متن پیام"
+                   maxlength="500"
+                   required />
+
+            <button type="submit" id="send-button" disabled>
+                ارسال
+            </button>
+
+        </form>
+
+        <div id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    </section>
+    <aside class="members-panel">
+
+        <header class="members-header">
+            <div class="members-title">
+                <span class="members-pulse"></span>
+                <span>اعضای آنلاین</span>
+            </div>
+            <span class="members-count" id="room-users-count">0</span>
+        </header>
+
+        <ul id="room-users-list" class="members-list" aria-live="polite"></ul>
+
+    </aside>
+
+</main>
+
+<button type="button"
+        id="private-chat-toggle"
+        class="private-chat-toggle"
+        aria-label="پیام‌های خصوصی">
+
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+
+    <span id="private-chat-badge" class="private-chat-badge" hidden>0</span>
+</button>
+
+<aside id="private-chat-panel"
+       class="private-chat-panel"
+       hidden
+       aria-label="پیام‌های خصوصی">
+
+    <header class="private-chat-header">
+        <div class="private-chat-title">
+            <span class="private-chat-title-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+            </span>
+            <div class="private-chat-title-text">
+                <strong>پیام خصوصی</strong>
+                <small>ارسال با نام کاربری</small>
+            </div>
+        </div>
+        <button type="button"
+                id="private-chat-close"
+                class="private-chat-close"
+                aria-label="بستن">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+        </button>
+    </header>
+
+    <ul id="private-messages-list" class="private-messages-list" aria-live="polite"></ul>
+
+    <form id="private-message-form" class="private-message-form" autocomplete="off">
+        <input type="text"
+               id="private-username-input"
+               class="private-username-input"
+               placeholder="نام کاربری گیرنده"
+               maxlength="50"
+               required />
+
+        <div class="private-compose-row">
+            <input type="text"
+                   id="private-message-input"
+                   class="private-message-input"
+                   placeholder="متن پیام..."
+                   maxlength="500"
+                   required />
+
+            <button type="submit"
+                    id="private-send-button"
+                    class="private-send-button"
+                    aria-label="ارسال پیام خصوصی">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+    </form>
+</aside>
+<div id="private-message-notification"
+     class="private-message-notification"
+     hidden
+     role="alert"
+     aria-live="assertive">
+
+    <div class="pm-notif-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <circle cx="9" cy="10" r="1" fill="currentColor" />
+            <circle cx="13" cy="10" r="1" fill="currentColor" />
+            <circle cx="17" cy="10" r="1" fill="currentColor" />
+        </svg>
+    </div>
+
+    <div class="pm-notif-body">
+        <div class="pm-notif-label">پیام خصوصی</div>
+        <div class="pm-notif-title"><strong id="pm-notif-sender"></strong> به شما پیام داد:</div>
+        <div id="pm-notif-message" class="pm-notif-message"></div>
+    </div>
+
+    <div class="pm-notif-actions">
+        <button type="button" id="pm-notif-open" class="pm-notif-open">پاسخ</button>
+        <button type="button" id="pm-notif-close" class="pm-notif-close" aria-label="بستن">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="6" y1="6" x2="18" y2="18" />
+                <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+        </button>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/select-enhance.js"></script>
+    <script type="module" src="~/js/chat.js"></script>
+}
