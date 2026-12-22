@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "title": "Scaling SignalR Across Multiple Servers",
+    "question": "فرض کن اپلیکیشن تو روی ۵ سرور مختلف اجرا شده و کاربران به‌صورت تصادفی به هر سرور متصل می‌شن. اگر کاربر A به سرور اول و کاربر B به سرور پنجم متصل باشه، چطور معماری رو طراحی می‌کنی که پیام‌های SignalR بین تمام سرورها به‌درستی توزیع بشن؟",
+    "hint": "به Redis Backplane، Azure SignalR Service، Load Balancing و مفهوم Sticky Sessions فکر کن.",
+    "topics": [
+      "Redis Backplane",
+      "Azure SignalR Service",
+      "Load Balancing",
+      "Scale-out"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Reliable Messaging and Message Delivery",
+    "question": "فرض کن یک پیام مهم برای کاربر ارسال می‌کنی، اما درست در همان لحظه اتصال او قطع می‌شه. از کجا می‌فهمی پیام واقعاً به دست کاربر رسیده؟ چطور می‌تونی سیستم ارسال پیام قابل‌اعتماد طراحی کنی که پیام‌های ازدست‌رفته بعداً قابل بازیابی باشن؟",
+    "hint": "به Message Persistence، Acknowledgment، Message ID، Idempotency و Delivery Semantics فکر کن.",
+    "topics": [
+      "Message Persistence",
+      "Acknowledgment",
+      "Idempotency",
+      "Delivery Semantics"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Distributed User Presence",
+    "question": "فرض کن یک کاربر با لپ‌تاپ، موبایل و چند تب مرورگر به سیستم متصل شده. اگر فقط یکی از اتصال‌ها قطع بشه، چطور تشخیص می‌دی که کاربر هنوز آنلاین هست؟ اگر اطلاعات کاربران آنلاین روی چند سرور نگهداری بشه، چه معماری‌ای انتخاب می‌کنی؟",
+    "hint": "به User-Level Presence، Connection Tracking، Distributed Cache، Heartbeat و Expiration فکر کن.",
+    "topics": [
+      "User Presence",
+      "Distributed Cache",
+      "Heartbeat",
+      "Connection Tracking"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Security in Real-Time Applications",
+    "question": "فرض کن یک کاربر عضو اتاق خصوصی یک سازمان شده است. چطور مطمئن می‌شی که کاربر نمی‌تونه با دستکاری درخواست‌ها یا فراخوانی مستقیم Hub Method وارد اتاق سازمان دیگری بشه یا پیام‌های اون رو دریافت کنه؟",
+    "hint": "به Authentication، Authorization، Resource-Based Authorization، Group Membership و Revalidation فکر کن.",
+    "topics": [
+      "Authentication",
+      "Authorization",
+      "Resource-Based Authorization",
+      "Secure Group Management"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "High-Scale Real-Time Architecture",
+    "question": "فرض کن قرار است یک سامانه چت با صدها هزار اتصال هم‌زمان طراحی کنی. چطور درباره تعداد سرورها، مدیریت حافظه، حجم پیام‌ها، محدودیت نرخ ارسال، مانیتورینگ و بازیابی خطا تصمیم می‌گیری؟ از کجا متوجه می‌شی معماری تو زیر فشار واقعی پایدار می‌مونه؟",
+    "hint": "به Load Testing، Backpressure، Rate Limiting، Observability، Metrics، Tracing و Capacity Planning فکر کن.",
+    "topics": [
+      "Load Testing",
+      "Backpressure",
+      "Rate Limiting",
+      "Observability",
+      "Capacity Planning"
+    ]
+  }
+]

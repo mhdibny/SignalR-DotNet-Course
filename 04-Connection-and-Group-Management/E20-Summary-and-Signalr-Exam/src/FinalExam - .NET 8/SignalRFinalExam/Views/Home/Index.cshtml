@@ -1,0 +1,282 @@
+@{
+    ViewData["Title"] = "آزمون جامع SignalR";
+}
+
+<div class="exam-page">
+    <section class="hero" data-reveal>
+        <p class="hero-kicker" dir="ltr">Final Course Assessment</p>
+        <div class="hero-episode">
+            <span class="hero-episode-dot" aria-hidden="true"></span>
+            <span>فصل چهارم <span class="hero-episode-sep">/</span> قسمت بیستم</span>
+        </div>
+        <h1 class="hero-title">دانسته‌هات رو<br />به چالش بکش.</h1>
+        <p class="hero-text">
+            یک مرور جدی بر مفاهیم SignalR؛ از ارتباطات بلادرنگ و Hubها
+            تا مدیریت اتصال، گروه‌ها، احراز هویت و معماری برنامه‌های Real-Time.
+        </p>
+        <p class="hero-meta">
+            دوره: <strong>شروع SignalR برای توسعه‌دهندگان دات‌نت</strong>
+            <span class="dot" aria-hidden="true"></span>
+            مدرس: <strong>محمد مهدی بنیادی</strong>
+            <span class="dot" aria-hidden="true"></span>
+            <a href="https://toplearn.com/courses/web/signalr_%D8%A8%D8%B1%D8%A7%DB%8C_%D8%AF%D8%A7%D8%AA_%D9%86%D8%AA_%DA%A9%D8%A7%D8%B1%D9%87%D8%A7" target="_blank" rel="noopener noreferrer" class="text-link">صفحه دوره</a>
+        </p>
+    </section>
+
+    <section id="startSection" class="surface start-section" data-reveal>
+        <div class="surface-head">
+            <div class="surface-head-text">
+                <p class="eyebrow" dir="ltr">Before you begin</p>
+                <h2>آماده شروعی؟</h2>
+            </div>
+            <div id="connectionStatus" class="status">
+                <span class="status-dot"></span>
+                <span class="status-text">در انتظار اتصال</span>
+            </div>
+        </div>
+
+        <p class="surface-text">
+            این آزمون شامل ۳۰ سؤال چهارگزینه‌ای از مباحث اصلی دوره است.
+            بعد از ثبت هر پاسخ، بازخورد و توضیح آن را دریافت می‌کنی.
+            در پایان هم می‌توانی عملکردت را به‌صورت کامل مرور کنی.
+        </p>
+
+        <div class="stats-grid">
+            <div class="stat">
+                <span class="stat-value" dir="ltr">30</span>
+                <span class="stat-label">سؤال چهارگزینه‌ای</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" dir="ltr">01</span>
+                <span class="stat-label">پاسخ در هر سؤال</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value" dir="ltr">05</span>
+                <span class="stat-label">پرسش چالشی پایانی</span>
+            </div>
+        </div>
+
+        <div class="surface-footer">
+            <p class="footer-note">بعد از ثبت پاسخ، امکان تغییر آن وجود ندارد.</p>
+            <button id="startButton" class="btn btn-primary" type="button">شروع آزمون</button>
+        </div>
+    </section>
+
+    <section id="quizSection" class="surface quiz-section hidden">
+        <div class="quiz-head">
+            <div class="surface-head-text">
+                <p class="eyebrow" dir="ltr">SignalR / Knowledge check</p>
+                <h2>آزمون جامع</h2>
+            </div>
+            <div class="question-counter" dir="ltr">
+                <span id="questionNumber">1</span>
+                <span class="counter-sep">/</span>
+                <span id="totalQuestions">30</span>
+            </div>
+        </div>
+
+        <div class="progress">
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+            <div class="progress-meta">
+                <span>میزان پیشرفت</span>
+                <span id="scoreCounter">پاسخ صحیح: 0</span>
+            </div>
+        </div>
+
+        <div class="question">
+            <div class="question-meta">
+                <span id="questionCategory" class="tag" dir="ltr">SignalR Fundamentals</span>
+                <span class="question-kind" dir="ltr">Multiple choice</span>
+            </div>
+            <h3 id="questionText" class="question-text"></h3>
+            <div id="optionsContainer" class="options"></div>
+
+            <div id="feedbackBox" class="feedback hidden">
+                <div class="feedback-head">
+                    <span class="feedback-dot" aria-hidden="true"></span>
+                    <h4 id="feedbackTitle"></h4>
+                </div>
+                <p id="correctAnswerText" class="feedback-answer"></p>
+                <p id="explanationText" class="feedback-explain"></p>
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <div class="footer-hints">
+                <p class="footer-note">با دقت فکر کن و بعد پاسخت را ثبت کن.</p>
+                <p class="kbd-hint">
+                    <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> یا <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> برای انتخاب</span>
+                    <span class="kbd-sep" aria-hidden="true">·</span>
+                    <span><kbd>Enter</kbd> برای تایید</span>
+                </p>
+            </div>
+            <div class="actions">
+                <button id="submitButton" class="btn btn-primary" type="button" disabled>ثبت پاسخ</button>
+                <button id="nextButton" class="btn btn-primary hidden" type="button">سؤال بعدی</button>
+                <button id="finishButton" class="btn btn-primary hidden" type="button">مشاهده نتیجه</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="resultSection" class="surface result-section hidden">
+        <div class="surface-head">
+            <div class="surface-head-text">
+                <p class="eyebrow" dir="ltr">Assessment complete</p>
+                <h2>آزمون به پایان رسید.</h2>
+            </div>
+        </div>
+        <p class="surface-text">عملکردت را بررسی کن و ببین کدام بخش‌ها نیاز به مرور بیشتری دارند.</p>
+
+        <div class="result-summary">
+            <div class="result-score">
+                <span class="result-score-label" dir="ltr">Your score</span>
+                <strong id="percentageResult" dir="ltr">0%</strong>
+            </div>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <span class="result-stat-dot correct"></span>
+                    <span class="result-stat-name">پاسخ صحیح</span>
+                    <strong id="correctResult" dir="ltr">0</strong>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-dot wrong"></span>
+                    <span class="result-stat-name">پاسخ اشتباه</span>
+                    <strong id="wrongResult" dir="ltr">0</strong>
+                </div>
+                <div class="result-stat">
+                    <span class="result-stat-dot time"></span>
+                    <span class="result-stat-name">زمان سپری‌شده</span>
+                    <strong id="durationResult">0</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout">
+            <p>نتیجه آزمون فقط تصویری از وضعیت فعلی دانسته‌های توست. پاسخ‌های اشتباه فرصت خوبی برای مرور و عمیق‌تر فهمیدن مفاهیم هستند.</p>
+        </div>
+
+        <div class="review">
+            <div class="section-head">
+                <div class="surface-head-text">
+                    <p class="eyebrow" dir="ltr">Answer review</p>
+                    <h3>مرور کامل پاسخ‌ها</h3>
+                </div>
+            </div>
+            <div id="reviewContainer" class="review-list"></div>
+        </div>
+    </section>
+
+    <section id="challengeSection" class="surface challenge-section hidden">
+        <div class="surface-head">
+            <div class="surface-head-text">
+                <p class="eyebrow" dir="ltr">Beyond the basics</p>
+                <h2>حالا وقت فکر کردن به قدم‌های بعدیه.</h2>
+            </div>
+        </div>
+        <p class="surface-text">
+            این ۵ پرسش برای نمره گرفتن نیستن؛ قراره ذهنت رو با چالش‌هایی روبه‌رو کنن
+            که در مسیر تبدیل‌شدن به یک توسعه‌دهنده حرفه‌ای باهاشون مواجه می‌شی.
+        </p>
+
+        <div class="challenge-note">
+            <p class="eyebrow" dir="ltr">A note to you</p>
+            <p>
+                می‌دونم شاید الان نتونی جواب این سؤال‌ها رو بدی؛ اتفاقاً انتظار هم ندارم.
+                می‌خوام درباره‌شون فکر کنی و ذهنت رو برای چیزهایی که در ادامه مسیر یاد می‌گیری باز نگه داری.
+            </p>
+            <p>
+                یک توسعه‌دهنده حرفه‌ای کسی نیست که جواب همه سؤال‌ها رو بدونه؛
+                کسیه که سؤال می‌پرسه و برای پیدا کردن جوابش تلاش می‌کنه.
+            </p>
+        </div>
+
+        <div class="challenge-stage">
+            <div class="challenge-stage-head">
+                <div class="challenge-stage-meta">
+                    <span class="challenge-counter" id="challengeCounter" dir="ltr">01 / 05</span>
+                </div>
+                <div class="challenge-nav-arrows">
+                    <button id="challengePreviousButton" class="icon-btn" type="button" aria-label="قبلی" disabled>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5" /></svg>
+                    </button>
+                    <button id="challengeNextButton" class="icon-btn" type="button" aria-label="بعدی">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3L5 8l5 5" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="challenge-progress"><div id="challengeProgressBar" class="challenge-progress-bar"></div></div>
+
+            <div id="challengeCurrentContainer" class="challenge-current"></div>
+
+            <div class="challenge-footer">
+                <button id="showAllChallengesButton" class="btn btn-ghost hidden" type="button">نمایش همه چالش‌ها</button>
+            </div>
+        </div>
+
+        <section id="allChallengesSection" class="all-challenges hidden">
+            <div class="section-head">
+                <div class="surface-head-text">
+                    <p class="eyebrow" dir="ltr">All challenges</p>
+                    <h3>همه پرسش‌ها در یک نگاه</h3>
+                </div>
+            </div>
+            <div id="challengesContainer" class="challenges-grid"></div>
+        </section>
+
+        <div class="chapter-banner">
+            <p class="eyebrow" dir="ltr">Next chapter</p>
+            <h3>آماده‌ای وارد فصل پنجم بشی؟</h3>
+            <p>
+                تا اینجا مفاهیم اصلی SignalR رو یاد گرفتی. حالا وقتشه آستین‌ها رو بالا بزنی؛
+                در فصل پنجم قراره چندین پروژه عملی و جذاب پیاده‌سازی کنیم و چیزهایی رو که یاد گرفتیم
+                در سناریوهای واقعی به کار ببریم.
+            </p>
+            <div class="chapter-banner-footer">
+                <span class="chapter-status">
+                    <span class="status-dot status-dot-live"></span>
+                    مسیر یادگیری ادامه داره
+                </span>
+                <span class="chapter-tag" dir="ltr">Chapter 05</span>
+            </div>
+        </div>
+
+        <div class="handbook">
+            <div class="handbook-info">
+                <p class="eyebrow" dir="ltr">Course handbook</p>
+                <h3>جزوه دوره هم همراهته.</h3>
+                <p>
+                    من برات یک فایل PDF از مباحث دوره آماده کردم. می‌تونستم از همون ابتدا در اختیارت بذارمش،
+                    اما ترجیح دادم اول خودت تلاش کنی جزوه دوره رو بنویسی و مطالب رو با زبان خودت ثبت کنی.
+                    اگر جزوه نوشتی یا حتی فرصت نکردی این کار رو انجام بدی، می‌تونی از این فایل هم استفاده کنی.
+                    مباحث رو دقیقاً به ترتیبی که در دوره یاد گرفتی خلاصه و مرتب کردم تا هر وقت موضوعی یادت رفت،
+                    اول به PDF سر بزنی و مرورش کنی. اگر باز هم خوب به خاطر نیاوردی، ویدیوی مربوط به همون مبحث
+                    رو دوباره ببین یا از مستندات، جست‌وجو و ابزارهای هوش مصنوعی کمک بگیر.
+                </p>
+                <p class="handbook-reminder">
+                    مرور رو فراموش نکن؛ هر چند هفته یک‌بار به مباحث قبلی برگرد.
+                    یادگیری با یک‌بار دیدن ویدیو کامل نمی‌شه.
+                </p>
+                <a class="btn btn-ghost handbook-download" href="@Url.Content("~/files/SignalR-Course-Handbook.pdf")" download>
+                    دانلود جزوه PDF
+                </a>
+            </div>
+        </div>
+
+        <div class="closing-note">
+            <p class="eyebrow" dir="ltr">Keep building</p>
+            <h3>مسیرت تازه جذاب‌تر می‌شه.</h3>
+            <p>
+                مفاهیم رو مرور کن، کنجکاو بمون و برای ساختن پروژه‌های واقعی آماده شو.
+                فصل پنجم منتظرته.
+            </p>
+        </div>
+    </section>
+
+    <div id="errorMessage" class="error hidden" role="alert"></div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/quiz.js" asp-append-version="true"></script>
+}

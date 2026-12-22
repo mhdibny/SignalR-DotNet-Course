@@ -1,0 +1,752 @@
+[
+  {
+    "id": 1,
+    "category": "SignalR Fundamentals",
+    "text": "مهم‌ترین تفاوت WebSocket با مدل معمولی Request/Response در HTTP چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "WebSocket فقط برای ارسال فایل استفاده می‌شود."
+      },
+      {
+        "id": "B",
+        "text": "WebSocket همیشه به چندین اتصال TCP نیاز دارد."
+      },
+      {
+        "id": "C",
+        "text": "WebSocket جایگزین کامل HTTP برای تمام درخواست‌هاست."
+      },
+      {
+        "id": "D",
+        "text": "WebSocket امکان ارتباط دوطرفه و پایدار روی یک اتصال را فراهم می‌کند."
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "WebSocket یک ارتباط دوطرفه و Full-Duplex ایجاد می‌کند؛ بنابراین سرور و Client می‌توانند بدون ایجاد درخواست HTTP جدید، پیام ارسال کنند."
+  },
+  {
+    "id": 2,
+    "category": "SignalR Fundamentals",
+    "text": "در Short Polling چه اتفاقی می‌افتد؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Client در بازه‌های زمانی مشخص مرتباً از سرور درخواست می‌فرستد."
+      },
+      {
+        "id": "B",
+        "text": "سرور همیشه یک اتصال دائمی باز نگه می‌دارد."
+      },
+      {
+        "id": "C",
+        "text": "سرور مستقیماً دیتابیس Client را تغییر می‌دهد."
+      },
+      {
+        "id": "D",
+        "text": "ارتباط فقط با WebSocket برقرار می‌شود."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "در Short Polling، Client در فواصل زمانی مشخص درخواست می‌فرستد تا بررسی کند آیا داده جدیدی وجود دارد یا خیر. این روش می‌تواند درخواست‌های غیرضروری زیادی ایجاد کند."
+  },
+  {
+    "id": 3,
+    "category": "SignalR Fundamentals",
+    "text": "هدف اصلی SignalR در ASP.NET Core چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "مدیریت مستقیم جداول دیتابیس"
+      },
+      {
+        "id": "B",
+        "text": "ساخت APIهای معمولی CRUD"
+      },
+      {
+        "id": "C",
+        "text": "ساده‌سازی ارتباط بلادرنگ بین Server و Client"
+      },
+      {
+        "id": "D",
+        "text": "جایگزینی کامل ASP.NET Core MVC"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "SignalR یک API سطح بالا برای ارتباط بلادرنگ و دوطرفه فراهم می‌کند و جزئیات مدیریت Connection و Transport را تا حد زیادی پنهان می‌کند."
+  },
+  {
+    "id": 4,
+    "category": "SignalR Fundamentals",
+    "text": "کدام عبارت درباره Transportهای SignalR صحیح است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "SignalR فقط از WebSocket پشتیبانی می‌کند."
+      },
+      {
+        "id": "B",
+        "text": "SignalR می‌تواند در صورت امکان از WebSocket و در شرایط دیگر از Transportهای جایگزین استفاده کند."
+      },
+      {
+        "id": "C",
+        "text": "Transport را همیشه باید به‌صورت دستی در تمام پروژه‌ها انتخاب کرد."
+      },
+      {
+        "id": "D",
+        "text": "Long Polling در SignalR هیچ کاربردی ندارد."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "SignalR از WebSocket، Server-Sent Events و Long Polling پشتیبانی می‌کند و به‌صورت پیش‌فرض بهترین Transport قابل‌دسترس را انتخاب می‌کند."
+  },
+  {
+    "id": 5,
+    "category": "Hub Communication",
+    "text": "برای فعال‌سازی سرویس‌های SignalR در Program.cs از کدام دستور استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "builder.Services.AddSignalR()"
+      },
+      {
+        "id": "B",
+        "text": "app.UseSignalR()"
+      },
+      {
+        "id": "C",
+        "text": "builder.Services.MapHub()"
+      },
+      {
+        "id": "D",
+        "text": "app.AddHub()"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "AddSignalR سرویس‌های موردنیاز SignalR را به Dependency Injection Container اضافه می‌کند."
+  },
+  {
+    "id": 6,
+    "category": "Hub Communication",
+    "text": "نقش MapHub در Program.cs چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "ثبت مدل‌های دیتابیس"
+      },
+      {
+        "id": "B",
+        "text": "ایجاد یک Controller جدید"
+      },
+      {
+        "id": "C",
+        "text": "معرفی مسیر دسترسی به Hub در Pipeline برنامه"
+      },
+      {
+        "id": "D",
+        "text": "ساخت Connection در JavaScript"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "MapHub مسیر دسترسی Clientها به Hub را مشخص و Endpoint مربوط به آن را ثبت می‌کند."
+  },
+  {
+    "id": 7,
+    "category": "Hub Communication",
+    "text": "تفاوت اصلی connection.invoke و connection.on در JavaScript چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "هر دو فقط برای دریافت پیام هستند."
+      },
+      {
+        "id": "B",
+        "text": "on متدهای C# را اجرا می‌کند و invoke فقط پیام دریافت می‌کند."
+      },
+      {
+        "id": "C",
+        "text": "هیچ تفاوتی ندارند."
+      },
+      {
+        "id": "D",
+        "text": "invoke یک Hub Method را فراخوانی می‌کند و on یک Handler برای دریافت پیام ثبت می‌کند."
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "invoke برای فراخوانی متدهای Hub از سمت Client استفاده می‌شود؛ on برای ثبت تابعی است که هنگام دریافت یک رویداد از سرور اجرا می‌شود."
+  },
+  {
+    "id": 8,
+    "category": "Hub Communication",
+    "text": "کدام گزینه تفاوت connection.send و connection.invoke را بهتر بیان می‌کند؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "send نتیجه اجرای Hub Method را مانند invoke برمی‌گرداند."
+      },
+      {
+        "id": "B",
+        "text": "send فقط برای ارسال پیام به همه کاربران است."
+      },
+      {
+        "id": "C",
+        "text": "invoke منتظر نتیجه اجرای Hub Method می‌ماند، اما send چنین تضمینی نمی‌دهد."
+      },
+      {
+        "id": "D",
+        "text": "invoke فقط در سمت سرور قابل استفاده است."
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "invoke یک Invocation انجام می‌دهد و در صورت بازگشت مقدار از Hub Method، آن را در Promise دریافت می‌کنیم. send منتظر تکمیل اجرای Hub Method نمی‌ماند و مقدار بازگشتی آن را دریافت نمی‌کند."
+  },
+  {
+    "id": 9,
+    "category": "Hub Communication",
+    "text": "اگر بخواهیم پیام را به تمام Connectionهای متصل به یک Hub ارسال کنیم، از کدام گزینه استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clients.Caller"
+      },
+      {
+        "id": "B",
+        "text": "Clients.Others"
+      },
+      {
+        "id": "C",
+        "text": "Clients.All"
+      },
+      {
+        "id": "D",
+        "text": "Clients.Client"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Clients.All پیام را به تمام Connectionهای متصل به Hub ارسال می‌کند؛ از جمله Connection ارسال‌کننده."
+  },
+  {
+    "id": 10,
+    "category": "Hub Communication",
+    "text": "کاربرد Clients.Caller چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "ارسال پیام فقط به Connection فراخواننده متد Hub"
+      },
+      {
+        "id": "B",
+        "text": "ارسال پیام به تمام کاربران"
+      },
+      {
+        "id": "C",
+        "text": "ارسال پیام به تمام کاربران یک Group"
+      },
+      {
+        "id": "D",
+        "text": "ارسال پیام به تمام سرورها"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Clients.Caller به همان Connectionای اشاره دارد که Hub Method را فراخوانی کرده است."
+  },
+  {
+    "id": 11,
+    "category": "Connection Lifecycle",
+    "text": "ConnectionId در SignalR چه کاربردی دارد؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "شناسه دیتابیس کاربر است."
+      },
+      {
+        "id": "B",
+        "text": "شناسه یک Connection مشخص بین Client و Hub است."
+      },
+      {
+        "id": "C",
+        "text": "شناسه دائمی کاربر در تمام دستگاه‌هاست."
+      },
+      {
+        "id": "D",
+        "text": "نام متدهای Hub را مشخص می‌کند."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "ConnectionId یک اتصال مشخص را شناسایی می‌کند و نباید آن را با شناسه دائمی کاربر اشتباه گرفت."
+  },
+  {
+    "id": 12,
+    "category": "Connection Lifecycle",
+    "text": "چه زمانی OnConnectedAsync اجرا می‌شود؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "هر بار که یک Hub Method فراخوانی می‌شود."
+      },
+      {
+        "id": "B",
+        "text": "هنگام اجرای Migration دیتابیس"
+      },
+      {
+        "id": "C",
+        "text": "فقط هنگام بسته شدن مرورگر"
+      },
+      {
+        "id": "D",
+        "text": "هنگام برقرار شدن Connection جدید با Hub"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "OnConnectedAsync زمانی فراخوانی می‌شود که یک Connection جدید با Hub برقرار شده باشد."
+  },
+  {
+    "id": 13,
+    "category": "Connection Lifecycle",
+    "text": "چرا نباید اطلاعات مهم و ماندگار را در فیلدهای یک Hub نگهداری کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "چون Hub هیچ فیلدی نمی‌تواند داشته باشد."
+      },
+      {
+        "id": "B",
+        "text": "چون Hub فقط در JavaScript اجرا می‌شود."
+      },
+      {
+        "id": "C",
+        "text": "چون Hub به‌صورت پیش‌فرض Transient است و برای هر فراخوانی Hub Method نمونه جدیدی ساخته می‌شود."
+      },
+      {
+        "id": "D",
+        "text": "چون فیلدهای Hub به‌صورت خودکار در دیتابیس ذخیره می‌شوند."
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Hub برای هر فراخوانی Hub Method نمونه جدیدی دریافت می‌کند؛ بنابراین فیلدهای Instance آن محل مناسبی برای نگهداری State بین فراخوانی‌ها نیستند."
+  },
+  {
+    "id": 14,
+    "category": "Connection Lifecycle",
+    "text": "برای ارسال پیام از یک MVC Controller به Clientهای SignalR از چه ابزاری استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "IHubContext"
+      },
+      {
+        "id": "B",
+        "text": "Context.Items"
+      },
+      {
+        "id": "C",
+        "text": "Clients.Caller"
+      },
+      {
+        "id": "D",
+        "text": "HubConnectionBuilder"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "IHubContext امکان ارسال پیام به Clientها را از خارج از Hub، مثلاً از Controller یا Background Service فراهم می‌کند."
+  },
+  {
+    "id": 15,
+    "category": "DTO and Serialization",
+    "text": "چرا در SignalR معمولاً برای ارسال داده‌های پیچیده از DTO استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "برای حذف کامل Serialization"
+      },
+      {
+        "id": "B",
+        "text": "برای تعریف یک ساختار مشخص و قابل‌انتقال بین Client و Server"
+      },
+      {
+        "id": "C",
+        "text": "برای جلوگیری از استفاده از Hub"
+      },
+      {
+        "id": "D",
+        "text": "برای تبدیل خودکار داده‌ها به HTML"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "DTO ساختار داده‌ای مشخصی برای انتقال اطلاعات تعریف می‌کند و باعث می‌شود قرارداد ارتباطی Client و Server روشن‌تر باشد."
+  },
+  {
+    "id": 16,
+    "category": "DTO and Serialization",
+    "text": "در ارتباط پیش‌فرض JSON بین ASP.NET Core SignalR و JavaScript، نام Property مربوط به LineWidth معمولاً در JavaScript چگونه قابل دسترسی است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "segment.LineWidth"
+      },
+      {
+        "id": "B",
+        "text": "segment.line_width"
+      },
+      {
+        "id": "C",
+        "text": "segment.lineWidth"
+      },
+      {
+        "id": "D",
+        "text": "segment.LINEWIDTH"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "تنظیمات پیش‌فرض JSON در ASP.NET Core از camelCase برای نام Propertyها استفاده می‌کنند؛ بنابراین LineWidth به lineWidth تبدیل می‌شود."
+  },
+  {
+    "id": 17,
+    "category": "DTO and Serialization",
+    "text": "کدام گزینه درباره Serialization در SignalR صحیح است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "توسعه‌دهنده همیشه باید Object را به JSON String تبدیل کند."
+      },
+      {
+        "id": "B",
+        "text": "SignalR فقط از داده‌های String پشتیبانی می‌کند."
+      },
+      {
+        "id": "C",
+        "text": "Serialization فقط در سمت JavaScript انجام می‌شود."
+      },
+      {
+        "id": "D",
+        "text": "SignalR می‌تواند Objectها را به‌صورت خودکار Serialize و در سمت مقابل Deserialize کند."
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "در پروتکل JSON، SignalR فرایند Serialization و Deserialization داده‌های پشتیبانی‌شده را مدیریت می‌کند."
+  },
+  {
+    "id": 18,
+    "category": "DTO and Serialization",
+    "text": "کدام روش برای اعتبارسنجی یک DTO در سمت سرور مناسب‌تر است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "اعتبارسنجی داده‌های دریافتی در Server پیش از پردازش آن‌ها"
+      },
+      {
+        "id": "B",
+        "text": "اعتماد کامل به Validation سمت JavaScript"
+      },
+      {
+        "id": "C",
+        "text": "حذف تمام Propertyهای DTO"
+      },
+      {
+        "id": "D",
+        "text": "فقط بررسی اینکه ConnectionId خالی نباشد"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "اعتبارسنجی سمت Client برای تجربه کاربری مفید است، اما قابل اعتماد نیست. سرور باید داده‌های دریافتی را خودش اعتبارسنجی کند."
+  },
+  {
+    "id": 19,
+    "category": "Groups and Presence",
+    "text": "در SignalR برای اضافه کردن یک Connection به یک Group از کدام دستور استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clients.AddToGroupAsync"
+      },
+      {
+        "id": "B",
+        "text": "Context.AddGroup"
+      },
+      {
+        "id": "C",
+        "text": "Groups.AddToGroupAsync"
+      },
+      {
+        "id": "D",
+        "text": "Hub.JoinGroup"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "Groups.AddToGroupAsync یک Connection را به Group مشخصی اضافه می‌کند."
+  },
+  {
+    "id": 20,
+    "category": "Groups and Presence",
+    "text": "برای ارسال پیام به تمام اعضای یک Group از چه دستوری استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clients.Group(groupName).SendAsync(...)"
+      },
+      {
+        "id": "B",
+        "text": "Groups.All.SendAsync(...)"
+      },
+      {
+        "id": "C",
+        "text": "Clients.Caller.SendAsync(...)"
+      },
+      {
+        "id": "D",
+        "text": "Context.Group.SendAsync(...)"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Clients.Group(groupName) مقصد ارسال پیام را به Connectionهای عضو آن Group محدود می‌کند."
+  },
+  {
+    "id": 21,
+    "category": "Groups and Presence",
+    "text": "کدام عبارت درباره Groupهای SignalR صحیح است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Groupها به‌تنهایی جایگزین Authorization هستند."
+      },
+      {
+        "id": "B",
+        "text": "SignalR یک API عمومی برای دریافت فهرست تمام اعضای هر Group ارائه می‌کند."
+      },
+      {
+        "id": "C",
+        "text": "عضویت در Group به‌صورت خودکار بعد از قطع و اتصال مجدد حفظ می‌شود."
+      },
+      {
+        "id": "D",
+        "text": "Groupها برای دسته‌بندی Connectionها و ارسال هدفمند پیام مناسب هستند."
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "Groupها برای ارسال پیام به مجموعه‌ای از Connectionها مناسب‌اند، اما نباید از آن‌ها به‌عنوان ابزار Authorization استفاده کرد. عضویت نیز پس از اتصال مجدد باید دوباره برقرار شود."
+  },
+  {
+    "id": 22,
+    "category": "Groups and Presence",
+    "text": "اگر یک کاربر با دو تب مرورگر به برنامه SignalR متصل شود، معمولاً چه اتفاقی می‌افتد؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "هر دو تب الزاماً یک ConnectionId دارند."
+      },
+      {
+        "id": "B",
+        "text": "هر تب می‌تواند یک Connection مستقل با ConnectionId جداگانه داشته باشد."
+      },
+      {
+        "id": "C",
+        "text": "SignalR فقط یکی از تب‌ها را می‌پذیرد."
+      },
+      {
+        "id": "D",
+        "text": "کاربر دیگر نمی‌تواند از Clients.User استفاده کند."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "هر اتصال مستقل یک ConnectionId دارد. یک کاربر احراز هویت‌شده می‌تواند چند Connection هم‌زمان داشته باشد."
+  },
+  {
+    "id": 23,
+    "category": "Groups and Presence",
+    "text": "چرا نگهداری فهرست کاربران آنلاین فقط در یک Dictionary معمولی و حافظه یک سرور برای محیط چندسروری کافی نیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "چون Dictionary از String پشتیبانی نمی‌کند."
+      },
+      {
+        "id": "B",
+        "text": "چون SignalR اجازه نگهداری اطلاعات در حافظه را نمی‌دهد."
+      },
+      {
+        "id": "C",
+        "text": "چون ConnectionId همیشه یکسان است."
+      },
+      {
+        "id": "D",
+        "text": "چون هر سرور وضعیت حافظه‌ای مستقل خودش را دارد و با ری‌استارت هم اطلاعات از بین می‌رود."
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "در معماری چندسروری، حافظه محلی هر سرور مشترک نیست. برای Presence توزیع‌شده باید از یک راهکار اشتراکی و متناسب با معماری استفاده کرد."
+  },
+  {
+    "id": 24,
+    "category": "Reconnection",
+    "text": "کاربرد withAutomaticReconnect در SignalR JavaScript Client چیست؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "تلاش مجدد خودکار برای برقراری اتصال پس از قطع شدن یک Connection برقرارشده"
+      },
+      {
+        "id": "B",
+        "text": "ذخیره خودکار تمام پیام‌های ازدست‌رفته در دیتابیس"
+      },
+      {
+        "id": "C",
+        "text": "جلوگیری کامل از قطع اتصال"
+      },
+      {
+        "id": "D",
+        "text": "ایجاد حساب کاربری جدید برای هر اتصال"
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "withAutomaticReconnect برای بازیابی اتصال پس از قطع شدن ارتباط برقرارشده استفاده می‌شود؛ اما شکست اتصال اولیه را به‌صورت خودکار مدیریت نمی‌کند."
+  },
+  {
+    "id": 25,
+    "category": "Reconnection",
+    "text": "بعد از اتصال مجدد خودکار SignalR، ConnectionId چه وضعیتی دارد؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "همیشه همان ConnectionId قبلی است."
+      },
+      {
+        "id": "B",
+        "text": "یک ConnectionId جدید دریافت می‌شود."
+      },
+      {
+        "id": "C",
+        "text": "ConnectionId حذف می‌شود و دیگر قابل استفاده نیست."
+      },
+      {
+        "id": "D",
+        "text": "ConnectionId به نام کاربر تبدیل می‌شود."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "در اتصال مجدد موفق، یک Connection جدید ایجاد می‌شود و ConnectionId جدیدی خواهد داشت."
+  },
+  {
+    "id": 26,
+    "category": "Reconnection",
+    "text": "بعد از Reconnection موفق، برای بازگشت کاربر به Group قبلی چه کاری باید انجام دهیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "باید عضویت کاربر در Group موردنظر را دوباره برقرار کنیم."
+      },
+      {
+        "id": "B",
+        "text": "هیچ کاری لازم نیست؛ تمام Groupها دائمی هستند."
+      },
+      {
+        "id": "C",
+        "text": "باید کل برنامه را Restart کنیم."
+      },
+      {
+        "id": "D",
+        "text": "باید ConnectionId قبلی را به مرورگر تحمیل کنیم."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Connection جدید به‌صورت خودکار عضو Groupهای Connection قبلی نیست؛ بنابراین باید منطق JoinRoom یا عضویت مجدد اجرا شود."
+  },
+  {
+    "id": 27,
+    "category": "IHubContext",
+    "text": "کدام مورد یکی از کاربردهای مناسب IHubContext است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "فراخوانی مستقیم یک Hub Method از Controller"
+      },
+      {
+        "id": "B",
+        "text": "ایجاد جدول دیتابیس برای Connectionها"
+      },
+      {
+        "id": "C",
+        "text": "مدیریت مستقیم Cookieهای مرورگر"
+      },
+      {
+        "id": "D",
+        "text": "ارسال اعلان از یک Background Service به Clientهای متصل"
+      }
+    ],
+    "correctOptionId": "D",
+    "explanation": "IHubContext امکان ارسال پیام از خارج Hub، از جمله Controller و Background Service را فراهم می‌کند؛ اما برای فراخوانی Hub Method طراحی نشده است."
+  },
+  {
+    "id": 28,
+    "category": "Identity and Users",
+    "text": "در SignalR برای ارسال پیام به تمام Connectionهای متعلق به یک User مشخص از چه چیزی استفاده می‌کنیم؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clients.Client(userId)"
+      },
+      {
+        "id": "B",
+        "text": "Clients.User(userId)"
+      },
+      {
+        "id": "C",
+        "text": "Groups.User(userId)"
+      },
+      {
+        "id": "D",
+        "text": "Context.User.SendAsync"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Clients.User(userId) پیام را به تمام Connectionهای مرتبط با شناسه کاربری مشخص ارسال می‌کند."
+  },
+  {
+    "id": 29,
+    "category": "Identity and Users",
+    "text": "در پیکربندی پیش‌فرض SignalR، UserIdentifier معمولاً از کدام Claim استخراج می‌شود؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "ClaimTypes.Email"
+      },
+      {
+        "id": "B",
+        "text": "ClaimTypes.Name"
+      },
+      {
+        "id": "C",
+        "text": "ClaimTypes.NameIdentifier"
+      },
+      {
+        "id": "D",
+        "text": "ClaimTypes.Role"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "DefaultUserIdProvider به‌طور پیش‌فرض مقدار ClaimTypes.NameIdentifier را برای شناسایی کاربر استفاده می‌کند."
+  },
+  {
+    "id": 30,
+    "category": "Identity and Users",
+    "text": "برای محدود کردن دسترسی به یک Hub فقط به کاربران احراز هویت‌شده، کدام روش مناسب است؟",
+    "options": [
+      {
+        "id": "A",
+        "text": "استفاده از Clients.All"
+      },
+      {
+        "id": "B",
+        "text": "استفاده از ویژگی Authorize روی Hub"
+      },
+      {
+        "id": "C",
+        "text": "بررسی نام کاربر فقط در JavaScript"
+      },
+      {
+        "id": "D",
+        "text": "استفاده از Groups.AddToGroupAsync"
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "با استفاده از [Authorize] روی Hub می‌توان دسترسی به آن را به کاربران احراز هویت‌شده محدود کرد. برای محدودیت‌های دقیق‌تر می‌توان از Policy و Role Authorization استفاده کرد."
+  }
+]
