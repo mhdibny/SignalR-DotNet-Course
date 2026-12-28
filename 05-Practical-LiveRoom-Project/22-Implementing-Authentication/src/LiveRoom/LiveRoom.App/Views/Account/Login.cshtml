@@ -1,0 +1,66 @@
+﻿@model LiveRoom.Core.DTOs.LoginDto
+
+@{
+    ViewData["Title"] = "ورود";
+    string? returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M8 11V8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <circle cx="12" cy="16" r="1.5" fill="currentColor" />
+                </svg>
+            </div>
+            <span class="auth-eyebrow">خوش آمدید</span>
+            <h1 class="auth-title">ورود به حساب کاربری</h1>
+            <p class="auth-subtitle">برای ادامه، اطلاعات خود را وارد کنید</p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              asp-route-returnUrl="@returnUrl"
+              method="post"
+              class="auth-form">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-field">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName"
+                       class="form-control"
+                       autocomplete="username"
+                       placeholder="نام کاربری خود را وارد کنید" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       placeholder="رمز عبور خود را وارد کنید" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">ورود</button>
+        </form>
+
+        <div class="auth-footer">
+            <span>حساب کاربری ندارید؟</span>
+            <a asp-controller="Account" asp-action="Register">ثبت‌نام کنید</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

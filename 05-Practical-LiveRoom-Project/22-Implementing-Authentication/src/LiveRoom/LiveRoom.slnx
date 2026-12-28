@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="LiveRoom.App/LiveRoom.App.csproj" />
+  <Project Path="LiveRoom.Core/LiveRoom.Core.csproj" />
+  <Project Path="LiveRoom.Data/LiveRoom.Data.csproj" />
+</Solution>

@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "دسترسی غیرمجاز";
+}
+
+<div class="error-shell">
+    <div class="error-code-wrap">
+        <div class="error-code">403</div>
+        <div class="error-glow"></div>
+    </div>
+    <h1 class="error-title">دسترسی غیرمجاز</h1>
+    <p class="error-message">شما اجازه دسترسی به این بخش از برنامه را ندارید.</p>
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary btn-lg">
+        بازگشت به صفحه اصلی
+    </a>
+</div>
