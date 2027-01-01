@@ -1,0 +1,41 @@
+﻿@using LiveRoom.Data.Entities
+@model LiveRoom.Core.DTOs.Room.RoomJoinPageDto
+
+@{
+    ViewData["Title"] = "ورود به اتاق";
+}
+
+<div class="form-shell">
+    <div class="page-card">
+        <div class="page-card-head">
+            <span class="auth-eyebrow">ورود به اتاق</span>
+            <h1 class="page-card-title">@Model.RoomName</h1>
+            <p class="page-card-subtitle">@(Model.Description ?? "بدون توضیحات")</p>
+        </div>
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <form asp-route="room-join" asp-route-token="@Model.Token" method="post" class="page-form">
+            <input asp-for="Token" type="hidden" />
+            @if (Model.AccessType == RoomAccessType.PasswordProtected)
+            {
+                <div class="form-field">
+                    <label asp-for="Password" class="form-label">رمز اتاق</label>
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+            }
+            else
+            {
+                <div class="join-notice">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>این اتاق عمومی است و نیازی به رمز عبور ندارد.</span>
+                </div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100">ورود به اتاق</button>
+        </form>
+    </div>
+</div>

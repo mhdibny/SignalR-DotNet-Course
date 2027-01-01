@@ -1,0 +1,80 @@
+﻿@using LiveRoom.Data.Entities
+@model LiveRoom.Core.DTOs.Room.CreateRoomDto
+
+@{
+    ViewData["Title"] = "ایجاد اتاق";
+}
+
+<div class="form-shell">
+    <div class="page-card">
+        <div class="page-card-head">
+            <div class="auth-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="6" width="14" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M17 10L21 8V16L17 14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="page-card-title">ایجاد اتاق جدید</h1>
+            <p class="page-card-subtitle">اتاق جدیدی بسازید و لینک آن را با دیگران به اشتراک بگذارید</p>
+        </div>
+
+        <form asp-action="Create" method="post" class="page-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-field">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="نام اتاق را وارد کنید" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4" placeholder="توضیحات اتاق"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="AccessType" class="form-label"></label>
+                <select asp-for="AccessType" asp-items="Html.GetEnumSelectList<RoomAccessType>()" class="form-select" id="AccessType"></select>
+                <span asp-validation-for="AccessType" class="text-danger"></span>
+            </div>
+
+            <div id="passwordFields" hidden>
+                <div class="form-field">
+                    <label asp-for="Password" class="form-label"></label>
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-field" style="margin-top: 18px;">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ایجاد اتاق</button>
+                <a asp-action="Index" class="btn btn-ghost">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const accessTypeSelect = document.getElementById("AccessType");
+            const passwordFields = document.getElementById("passwordFields");
+
+            function updatePasswordVisibility() {
+                passwordFields.hidden = accessTypeSelect.value !== "2";
+            }
+
+            accessTypeSelect.addEventListener("change", updatePasswordVisibility);
+            updatePasswordVisibility();
+        });
+    </script>
+}

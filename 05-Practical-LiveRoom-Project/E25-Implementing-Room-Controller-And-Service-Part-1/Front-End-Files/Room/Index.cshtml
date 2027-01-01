@@ -1,0 +1,79 @@
+﻿@using LiveRoom.Data.Entities
+@model IReadOnlyList<LiveRoom.Core.DTOs.Room.RoomListItemDto>
+
+@{
+    ViewData["Title"] = "اتاق‌های من";
+}
+
+<div class="container page-shell">
+    <div class="page-header">
+        <div class="page-header-text">
+            <h1 class="page-title">اتاق‌های من</h1>
+            <p class="page-subtitle">اتاق‌های ایجاد شده‌ی خود را مدیریت کنید</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">ایجاد اتاق جدید</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="6" width="14" height="12" rx="3" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M17 10L21 8V16L17 14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3 class="empty-title">هنوز اتاقی ندارید</h3>
+            <p class="empty-message">اولین اتاق خود را ایجاد کنید و با دوستانتان به‌صورت زنده ارتباط بگیرید.</p>
+            <a asp-action="Create" class="btn btn-primary">ایجاد اتاق</a>
+        </div>
+    }
+    else
+    {
+        <div class="room-grid">
+            @foreach (var room in Model)
+            {
+                <article class="room-card">
+                    <div class="room-card-head">
+                        <h3 class="room-card-title">@room.Name</h3>
+                        @if (room.AccessType == RoomAccessType.Public)
+                        {
+                            <span class="room-badge room-badge-public">عمومی</span>
+                        }
+                        else
+                        {
+                            <span class="room-badge room-badge-private">خصوصی</span>
+                        }
+                    </div>
+
+                    <p class="room-card-desc">@(room.Description ?? "بدون توضیحات")</p>
+
+                    <div class="room-card-meta">
+                        <span class="room-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 21V19C17 16.7909 15.2091 15 13 15H5C2.79086 15 1 16.7909 1 19V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.8" />
+                                <path d="M23 21V19C22.9993 18.0486 22.6321 17.1357 21.9809 16.4462C21.3297 15.7567 20.4464 15.3459 19.5 15.28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M16 3.13C16.9604 3.38875 17.7971 3.97637 18.367 4.79205C18.9368 5.60773 19.2042 6.60029 19.1222 7.59173C19.0402 8.58317 18.6139 9.51411 17.9146 10.21995C17.2153 10.9258 16.2883 11.3632 15.298 11.457" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                            @room.MemberCount عضو
+                        </span>
+                        <span class="room-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8" />
+                                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                            @room.CreatedAtUtc.ToLocalTime().ToString("yyyy/MM/dd")
+                        </span>
+                    </div>
+
+                    <div class="room-card-actions">
+                        <a asp-action="Details" asp-route-id="@room.RoomId" class="btn btn-primary btn-sm">جزئیات</a>
+                        <a asp-action="Edit" asp-route-id="@room.RoomId" class="btn btn-ghost btn-sm">ویرایش</a>
+                        <a asp-action="Delete" asp-route-id="@room.RoomId" class="btn btn-ghost btn-sm">حذف</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</div>

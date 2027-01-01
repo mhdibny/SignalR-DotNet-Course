@@ -1,0 +1,84 @@
+﻿@using LiveRoom.Data.Entities
+@model LiveRoom.Core.DTOs.Room.UpdateRoomDto
+
+@{
+    ViewData["Title"] = "ویرایش اتاق";
+}
+
+<div class="form-shell">
+    <div class="page-card">
+        <div class="page-card-head">
+            <h1 class="page-card-title">ویرایش اتاق</h1>
+            <p class="page-card-subtitle">مشخصات اتاق را بروزرسانی کنید</p>
+        </div>
+
+        <form asp-action="Edit"
+              asp-route-id="@Context.Request.RouteValues["id"]"
+              method="post"
+              class="page-form">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-field">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="form-field">
+                <label asp-for="AccessType" class="form-label"></label>
+                <select asp-for="AccessType" asp-items="Html.GetEnumSelectList<RoomAccessType>()" class="form-select" id="AccessType"></select>
+                <span asp-validation-for="AccessType" class="text-danger"></span>
+            </div>
+
+            <div id="passwordFields" hidden>
+                <p class="page-card-subtitle" style="margin-bottom: 12px;">
+                    اگر رمز فعلی را نمی‌خواهید تغییر دهید، فیلدهای زیر را خالی بگذارید.
+                </p>
+
+                <div class="form-field">
+                    <label asp-for="NewPassword" class="form-label"></label>
+                    <input asp-for="NewPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="NewPassword" class="text-danger"></span>
+                </div>
+
+                <div class="form-field" style="margin-top: 18px;">
+                    <label asp-for="ConfirmNewPassword" class="form-label"></label>
+                    <input asp-for="ConfirmNewPassword" class="form-control" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmNewPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                <a asp-action="Details"
+                   asp-route-id="@Context.Request.RouteValues["id"]"
+                   class="btn btn-ghost">بازگشت</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const accessTypeSelect = document.getElementById("AccessType");
+            const passwordFields = document.getElementById("passwordFields");
+
+            function updatePasswordVisibility() {
+                passwordFields.hidden = accessTypeSelect.value !== "2";
+            }
+
+            accessTypeSelect.addEventListener("change", updatePasswordVisibility);
+            updatePasswordVisibility();
+        });
+    </script>
+}

@@ -1,0 +1,31 @@
+﻿@model LiveRoom.Core.DTOs.Room.RoomJoinInfoDto
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="workspace-shell">
+    <div class="page-card page-card-center">
+        <div class="page-card-head">
+            <div class="workspace-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="6" width="14" height="12" rx="3" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M17 10L21 8V16L17 14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h1 class="page-card-title">@Model.Name</h1>
+            <p class="page-card-subtitle">@(Model.Description ?? "به اتاق خوش آمدید.")</p>
+        </div>
+
+        <div class="alert alert-success">
+            با موفقیت وارد اتاق شدید.
+        </div>
+
+        <p class="workspace-note">
+            در مراحل بعدی، محیط چت بلادرنگ و وایت‌برد گروهی
+            در همین صفحه پیاده‌سازی خواهد شد.
+        </p>
+
+        <a asp-action="Index" class="btn btn-primary">بازگشت به اتاق‌های من</a>
+    </div>
+</div>

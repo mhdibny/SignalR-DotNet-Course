@@ -1,0 +1,66 @@
+﻿@using LiveRoom.Data.Entities
+@model LiveRoom.Core.DTOs.Room.RoomDetailsDto
+
+@{
+    ViewData["Title"] = "جزئیات اتاق";
+}
+
+<div class="form-shell">
+    <div class="page-card page-card-wide">
+        <div class="page-card-head">
+            <span class="auth-eyebrow">اتاق</span>
+            <h1 class="page-card-title">@Model.Name</h1>
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <dl class="details-list">
+            <div class="details-row">
+                <dt class="details-label">نام اتاق</dt>
+                <dd class="details-value">@Model.Name</dd>
+            </div>
+            <div class="details-row">
+                <dt class="details-label">توضیحات</dt>
+                <dd class="details-value">@(Model.Description ?? "بدون توضیحات")</dd>
+            </div>
+            <div class="details-row">
+                <dt class="details-label">نوع دسترسی</dt>
+                <dd class="details-value">
+                    @if (Model.AccessType == RoomAccessType.Public)
+                    {
+                        <span class="room-badge room-badge-public">عمومی با لینک</span>
+                    }
+                    else
+                    {
+                        <span class="room-badge room-badge-private">خصوصی با رمز</span>
+                    }
+                </dd>
+            </div>
+            <div class="details-row">
+                <dt class="details-label">تعداد اعضا</dt>
+                <dd class="details-value">@Model.MemberCount</dd>
+            </div>
+            <div class="details-row">
+                <dt class="details-label">تاریخ ایجاد</dt>
+                <dd class="details-value">@Model.CreatedAtUtc.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</dd>
+            </div>
+            @if (Model.UpdatedAtUtc.HasValue)
+            {
+                <div class="details-row">
+                    <dt class="details-label">آخرین ویرایش</dt>
+                    <dd class="details-value">@Model.UpdatedAtUtc.Value.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</dd>
+                </div>
+            }
+        </dl>
+
+        <div class="details-actions">
+            <a asp-action="Edit" asp-route-id="@Model.RoomId" class="btn btn-primary">ویرایش</a>
+            <form asp-action="RegenerateJoinLink" asp-route-id="@Model.RoomId" method="post">
+                <button type="submit" class="btn btn-outline-primary">تولید لینک جدید</button>
+            </form>
+            <a asp-action="Delete" asp-route-id="@Model.RoomId" class="btn btn-outline-danger">حذف اتاق</a>
+            <a asp-action="Workspace" asp-route-id="@Model.RoomId" class="btn btn-success">ورود به اتاق</a>
+            <a asp-action="Index" class="btn btn-ghost">بازگشت</a>
+        </div>
+    </div>
+</div>

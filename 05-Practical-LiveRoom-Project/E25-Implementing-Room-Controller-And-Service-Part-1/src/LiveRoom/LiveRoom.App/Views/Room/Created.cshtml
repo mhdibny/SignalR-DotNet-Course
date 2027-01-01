@@ -1,0 +1,67 @@
+﻿@model LiveRoom.Core.DTOs.Room.RoomCreatedDto
+
+@{
+    ViewData["Title"] = "لینک اتاق";
+}
+
+<div class="form-shell">
+    <div class="page-card">
+        <div class="page-card-head">
+            <div class="created-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h1 class="page-card-title">لینک اتاق آماده است</h1>
+            <p class="page-card-subtitle">
+                لینک اختصاصی اتاق <strong>@Model.RoomName</strong> ایجاد شد.
+            </p>
+        </div>
+
+        <div class="form-field">
+            <label for="joinLink" class="form-label">لینک ورود به اتاق</label>
+            <div class="link-input-row">
+                <input type="text"
+                       id="joinLink"
+                       class="form-control link-input"
+                       value="@Model.JoinUrl"
+                       readonly />
+                <button type="button"
+                        id="copyLinkButton"
+                        class="btn btn-primary">
+                    کپی لینک
+                </button>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            لینک خام فقط در زمان ایجاد یا تولید مجدد نمایش داده می‌شود. آن را در جای امنی نگهداری کنید.
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Details" asp-route-id="@Model.RoomId" class="btn btn-primary">مشاهده اتاق</a>
+            <a asp-action="Index" class="btn btn-ghost">بازگشت به اتاق‌ها</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const linkInput = document.getElementById("joinLink");
+            const copyButton = document.getElementById("copyLinkButton");
+
+            copyButton.addEventListener("click", async function () {
+                try {
+                    await navigator.clipboard.writeText(linkInput.value);
+                            copyButton.textContent = "کپی شد";
+                        }
+                catch {
+                    linkInput.select();
+                    linkInput.setSelectionRange(0, linkInput.value.length);
+                    copyButton.textContent = "لینک انتخاب شد؛ آن را کپی کنید.";
+                        }
+                    });
+                });
+    </script>
+}
